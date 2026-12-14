@@ -1,0 +1,3 @@
+interface:
+  display_name: "Origin Batch Plot"
+  short_description: "Import new samples into an Origin project and reproduce its template figures"
