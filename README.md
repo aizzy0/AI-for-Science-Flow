@@ -1,30 +1,157 @@
 # AI-for-Science-Flow
 
-改善科研工作流的小 skill 集合。
+[中文](#中文) | [English](#english)
 
-## Skills
+## 中文
 
-| Skill | 说明 | 路径 |
-|---|---|---|
-| `origin-batch-plot` | 根据已有 Origin `.opju` 模板批量导入新数据并复现图样式 | [`skills/origin-batch-plot`](skills/origin-batch-plot) |
+一个面向科研日常的 skill 仓库，用来沉淀、共享和复用能够真正改善工作流的小工具。每个 skill 只解决一类明确的问题，把可复用的操作说明、脚本和参考文档封装在一起，让重复劳动更少、结果更稳定、经验更容易传递。
 
-## 安装
+这里不追求大而全的“万能助手”，更希望把一个具体环节做好：数据转换、批量画图、谱图处理、文献整理、文件归档、实验记录。只要能让科研工作流更顺一点，都欢迎贡献。
 
-将 `skills/` 下的 skill 目录复制到 Agent 的 skills 目录，例如：
+### 仓库约定
+
+- 一个 skill 对应一个独立目录；
+- 每个 skill 自包含，尽量不依赖仓库外的脚本；
+- 不提交原始数据、临时输出、个人路径或密钥；
+- 说明中写清楚适用场景、输入输出、依赖和限制。
+
+### 目录结构
+
+```text
+AI-for-Science-Flow/
+├── README.md
+└── skills/
+    └── <skill-name>/
+        ├── SKILL.md
+        ├── agents/
+        ├── references/
+        ├── scripts/
+        └── assets/
+```
+
+`agents/`、`references/`、`scripts/`、`assets/` 均为可选目录，按需要添加。
+
+### 如何贡献一个 skill
+
+1. Fork 本仓库并新建分支。
+2. 在 `skills/` 下创建新的子目录，例如 `skills/my-skill/`。
+3. 编写 `SKILL.md`，至少包含：
+   - 名称和一句话简介；
+   - 适用场景与不适用场景；
+   - 输入、输出和依赖；
+   - 使用步骤或示例；
+   - 已知限制。
+4. 将脚本放在 `scripts/`，参考文档放在 `references/`，模板或素材放在 `assets/`。
+5. 在本文档的 Skills 部分登记新 skill。
+6. 本地验证后提交 Pull Request，并说明改动内容和验证方式。
+
+### Skills
+
+#### origin-batch-plot
+
+根据已有的 Origin 项目模板批量生成新样品的图。
+
+适用场景：
+
+- 已经有一张调好格式的 Origin 图，例如光谱、XRD、动力学曲线、柱状图或堆叠图；
+- 需要把新数据按照相同样式画出来；
+- 需要一次处理多个样品或条件。
+
+核心功能：
+
+- 读取 `.opju` 模板中的工作表、图形和数据集绑定；
+- 检查新数据文件与模板列结构是否兼容；
+- 按样品创建项目文件夹并导入数据；
+- 保持原图的坐标轴、线型、颜色、字体和图层设置；
+- 保存前核对图形、数据列和文件夹结构。
+
+不适用：
+
+- 从零设计新的图样式；
+- 不使用 Origin，或没有模板项目的场景；
+- 只需要一次性导出一张图片。
+
+环境要求：Windows、Origin（COM 接口可用）、PowerShell、Python 3。
+
+安装方式：
 
 ```powershell
 Copy-Item -Recurse skills\origin-batch-plot "$HOME\.codex\skills\origin-batch-plot"
 ```
 
-## 目录结构
+## English
+
+A repository for small, reusable skills that improve day-to-day research workflows. Each skill focuses on one well-defined task and packages the instructions, scripts, and references needed to make that task repeatable, reliable, and easy to share.
+
+The goal is not to build an all-in-one assistant, but to do specific steps well: data conversion, batch plotting, spectral processing, literature organization, file management, experiment records, and more. Contributions that make a research workflow smoother are welcome.
+
+### Repository Guidelines
+
+- One skill per directory;
+- Keep each skill self-contained and avoid dependencies on files outside the repository;
+- Do not commit raw data, temporary outputs, personal paths, or secrets;
+- Document the intended use, inputs and outputs, dependencies, and limitations.
+
+### Directory Structure
 
 ```text
-skills/
-└── origin-batch-plot/
-    ├── SKILL.md
-    ├── agents/
-    ├── references/
-    └── scripts/
+AI-for-Science-Flow/
+├── README.md
+└── skills/
+    └── <skill-name>/
+        ├── SKILL.md
+        ├── agents/
+        ├── references/
+        ├── scripts/
+        └── assets/
 ```
 
-每个 skill 独立成目录，包含自己的 `SKILL.md` 和所需脚本、参考文档。
+`agents/`, `references/`, `scripts/`, and `assets/` are optional and should be added only when needed.
+
+### Contributing a Skill
+
+1. Fork this repository and create a new branch.
+2. Create a new subdirectory under `skills/`, for example `skills/my-skill/`.
+3. Write `SKILL.md`, including at least:
+   - the skill name and a one-sentence description;
+   - when to use it and when not to use it;
+   - inputs, outputs, and dependencies;
+   - usage steps or examples;
+   - known limitations.
+4. Put scripts in `scripts/`, reference material in `references/`, and templates or assets in `assets/`.
+5. List the new skill in the Skills section of this README.
+6. Validate the skill locally, then open a Pull Request describing the change and how it was verified.
+
+### Skills
+
+#### origin-batch-plot
+
+Generate plots for new samples from an existing Origin project template.
+
+When to use:
+
+- An Origin plot with the desired formatting already exists, such as a spectrum, XRD pattern, kinetic curve, bar chart, or stacked plot;
+- New data should be plotted with the same style;
+- Multiple samples or conditions need to be processed in one batch.
+
+Core capabilities:
+
+- Read worksheets, graphs, and dataset bindings from the `.opju` template;
+- Check whether new data files are compatible with the template column structure;
+- Create a project folder per sample and import the data;
+- Preserve axis settings, line styles, colors, fonts, and layer settings;
+- Verify graphs, data columns, and folder structure before saving.
+
+Not suitable for:
+
+- Designing a new figure style from scratch;
+- Workflows that do not use Origin or have no template project;
+- One-off image exports.
+
+Requirements: Windows, Origin with COM automation available, PowerShell, and Python 3.
+
+Installation:
+
+```powershell
+Copy-Item -Recurse skills\origin-batch-plot "$HOME\.codex\skills\origin-batch-plot"
+```
