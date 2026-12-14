@@ -1,0 +1,46 @@
+{
+  "program": {
+    "first_row": 3,
+    "ramp": "I",
+    "temperature": "J",
+    "hold": "L",
+    "sample": "N",
+    "start": "O"
+  },
+  "metrics": {
+    "Q": "NH₃ 转化率（%）",
+    "R": "NO 转化率（%）",
+    "S": "NOₓ 转化率（%）",
+    "T": "N₂ 选择性（%）",
+    "V": "N₂ 选择性（%）",
+    "-M": "NO 净生成量（ppm）",
+    "N": "N₂O 净生成量（ppm）",
+    "O": "NO₂ 净生成量（ppm）"
+  },
+  "reactions": {
+    "SSCR": [
+      "S",
+      "T",
+      "N",
+      "O"
+    ],
+    "FSCR": [
+      "S",
+      "T",
+      "N",
+      "O"
+    ],
+    "NH3氧化": [
+      "Q",
+      "V",
+      "-M",
+      "N",
+      "O"
+    ],
+    "NO氧化": [
+      "R",
+      "N",
+      "O"
+    ]
+  }
+}

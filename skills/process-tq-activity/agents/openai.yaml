@@ -1,0 +1,4 @@
+interface:
+  display_name: "TQ 催化活性数据处理"
+  short_description: "按温程选取末三张完整谱，汇总转化率、选择性和产物净生成量"
+  default_prompt: "用 $process-tq-activity 按我提供的标定文件处理这个 SSCR 批次，生成浓度、活性汇总及取谱记录。"

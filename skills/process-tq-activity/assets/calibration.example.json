@@ -1,0 +1,9 @@
+{
+  "calibration_version": "",
+  "calibration": {
+    "NH3": [null, null],
+    "NO": [null, null],
+    "N2O": [null, null],
+    "NO2": [null, null]
+  }
+}

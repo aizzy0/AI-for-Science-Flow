@@ -1,0 +1,15 @@
+# Keep local instrument settings and experimental data out of the package.
+*.json
+!process-tq-activity-settings.json
+!assets/calibration.example.json
+*.xlsx
+!assets/conversion.xlsx
+*.xls
+*.bak
+*.draft
+~$*
+.tq-*/
+处理结果*/
+__pycache__/
+*.py[cod]
+.venv/
